@@ -3,7 +3,7 @@ go = "1.27.4"
 "go:golang.org/x/vuln/cmd/govulncheck" = "v1.10.0"
 golangci-lint = "2.15.0"
 lefthook = "2.3.1"
-node = "26.14.0"
+node = "26.15.0"
 "github:oxc-project/oxc" = { version = "0.81.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
 syft = "1.57.2"
 yq = "4.54.3"
