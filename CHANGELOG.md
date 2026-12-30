@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.6.5](https://github.com/haraldkoch/openweathermap-exporter/compare/v0.6.4...v0.6.5) (2026-12-30)
+
+
+### Bug Fixes
+
+* log build version and commit at startup ([#117](https://github.com/haraldkoch/openweathermap-exporter/issues/117)) ([53e8f3b](https://github.com/haraldkoch/openweathermap-exporter/commit/53e8f3b54b926321dfa60c56e90c35a68b026260))
+
+
+### Documentation
+
+* remove stale actionlint and UPX mentions from CLAUDE.md ([#114](https://github.com/haraldkoch/openweathermap-exporter/issues/114)) ([f46c003](https://github.com/haraldkoch/openweathermap-exporter/commit/f46c003157190224917970737d3a89c21e7fc236))
+
+
+### Miscellaneous Chores
+
+* **mise:** remove unused node pin ([#116](https://github.com/haraldkoch/openweathermap-exporter/issues/116)) ([c2ef477](https://github.com/haraldkoch/openweathermap-exporter/commit/c2ef4778f391e4c86034e6b6ec362423d0441fa0))
+
 ## [0.6.4](https://github.com/haraldkoch/openweathermap-exporter/compare/v0.6.3...v0.6.4) (2026-12-30)
 
 
