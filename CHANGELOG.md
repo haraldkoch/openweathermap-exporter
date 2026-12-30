@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.6](https://github.com/haraldkoch/openweathermap-exporter/compare/v0.6.5...v0.6.6) (2026-12-30)
+
+
+### Bug Fixes
+
+* **release:** log the same version in binaries and images ([#118](https://github.com/haraldkoch/openweathermap-exporter/issues/118)) ([879636e](https://github.com/haraldkoch/openweathermap-exporter/commit/879636e88d56e2bf46654652a4a72f23ce04f4f3))
+
+
+### Continuous Integration
+
+* build release commits only once ([#121](https://github.com/haraldkoch/openweathermap-exporter/issues/121)) ([a7c31f9](https://github.com/haraldkoch/openweathermap-exporter/commit/a7c31f9be74adf77288c98f5941bfc59778e337d))
+* remove renovate trigger workflow ([#120](https://github.com/haraldkoch/openweathermap-exporter/issues/120)) ([26719f7](https://github.com/haraldkoch/openweathermap-exporter/commit/26719f7b7a835e1c1453d816901c2734f232c5ed))
+
 ## [0.6.5](https://github.com/haraldkoch/openweathermap-exporter/compare/v0.6.4...v0.6.5) (2026-12-30)
 
 
