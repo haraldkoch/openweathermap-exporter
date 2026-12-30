@@ -14,6 +14,12 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
+// Set at build time with -ldflags "-X main.version=... -X main.commit=...".
+var (
+	version = "dev"
+	commit  = "unknown"
+)
+
 // Config stores the parameters used to fetch the data
 type Config struct {
 	pollingInterval time.Duration
@@ -143,7 +149,7 @@ func main() {
 		}
 	}()
 
-	log.Printf("Starting openWeatherMap exporter on port %d", cfg.ServerPort)
+	log.Printf("Starting openWeatherMap exporter %s (commit %s) on port %d", version, commit, cfg.ServerPort)
 	http.Handle("/metrics", promhttp.Handler())
 	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", cfg.ServerPort), nil))
 }
