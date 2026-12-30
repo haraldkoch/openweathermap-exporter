@@ -22,16 +22,16 @@ scrape_configs:
     # Scrape is configured for free usage.
     scrape_interval: 60s
 
-    # Port is not yet configurable
+    # Must match SERVER_PORT (default 2112)
     static_configs:
       - targets: ['localhost:2112']
 ```
 
 ## With Docker
 
-The image is a multistage build on a distroless base. Release images are published to `ghcr.io/haraldkoch/openweathermap-exporter`. To build it yourself:
+The image is a multistage build on a distroless base. Release images are published to `ghcr.io/haraldkoch/openweathermap-exporter`. To build it yourself (`GO_VERSION` is required; this uses the version pinned in `.mise/config.toml`):
 
 ```
-docker build --build-arg GO_VERSION=1.27.4 -t ows .
+docker build --build-arg GO_VERSION="$(mise config get tools.go)" -t ows .
 docker run --rm -e SERVER_PORT=2112 -e OWM_LOCATION=LONDON,UK  -e OWM_API_KEY=apikey -p 2112:2112 ows
 ```
