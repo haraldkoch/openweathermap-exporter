@@ -12,7 +12,7 @@ The toolchain (Go, golangci-lint, govulncheck, actionlint, zizmor, lefthook, ...
 
 ```bash
 mise install          # install pinned tools (also installs lefthook git hooks)
-mise run build        # go build ./...
+mise run build        # go build, output in bin/
 mise run lint         # golangci-lint run (config: .golangci.yml)
 mise run test         # go test -race ... -coverprofile cover.out
 go test -run TestName ./cmd/openweathermap-exporter   # single test
