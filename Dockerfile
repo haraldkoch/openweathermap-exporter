@@ -13,8 +13,7 @@ WORKDIR /workspace
 COPY go.mod go.sum ./
 RUN go mod download
 
-# Only the runtime binary is built and shipped; cmd/schema is a dev/CI-only
-# generator (see cmd/schema/main.go), so keep it out of the build context.
+# Copy only what the binary needs, so other changes do not invalidate the build.
 COPY cmd/openweathermap-exporter/ cmd/openweathermap-exporter/
 
 RUN CGO_ENABLED=0 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} \
