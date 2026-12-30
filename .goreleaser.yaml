@@ -14,7 +14,9 @@ builds:
     flags:
       - -trimpath
     ldflags:
-      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}}
+      # Report the tag as is, like the container image does. Snapshots keep
+      # .Version, because their .Tag is the previous release.
+      - -s -w -X main.version={{ if .IsSnapshot }}{{ .Version }}{{ else }}{{ .Tag }}{{ end }} -X main.commit={{ .Commit }}
     goos:
       - linux
     goarch:
