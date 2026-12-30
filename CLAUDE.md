@@ -8,7 +8,7 @@ A Prometheus exporter that polls the OpenWeatherMap "current weather" API for on
 
 ## Commands
 
-The toolchain (Go, golangci-lint, govulncheck, actionlint, zizmor, lefthook, ...) is pinned in `.mise/config.toml` and locked in `.mise/mise.lock`. CI installs it with `--locked`, so after changing a tool version run `mise lock` and commit the lock file.
+The toolchain (Go, golangci-lint, govulncheck, zizmor, lefthook, ...) is pinned in `.mise/config.toml` and locked in `.mise/mise.lock`. CI installs it with `--locked`, so after changing a tool version run `mise lock` and commit the lock file.
 
 ```bash
 mise install          # install pinned tools (also installs lefthook git hooks)
@@ -17,7 +17,7 @@ mise run lint         # golangci-lint run (config: .golangci.yml)
 mise run test         # go test -race ... -coverprofile cover.out
 go test -run TestName ./cmd/openweathermap-exporter   # single test
 mise run vulncheck    # govulncheck ./...
-mise exec -- actionlint && mise exec -- zizmor .github/workflows   # workflow lint, as CI does
+mise exec -- zizmor .github/workflows   # workflow lint, as CI does
 
 go build -o openweathermap-exporter ./cmd/openweathermap-exporter
 OWM_API_KEY=... OWM_LOCATION=London,UK SERVER_PORT=2112 ./openweathermap-exporter
@@ -38,8 +38,8 @@ There are no tests yet. The first poll happens only after one `pollingInterval` 
 
 ## Build, release and CI
 
-- `Dockerfile`: a multi-stage build that copies only `go.mod`/`go.sum`, `cmd/openweathermap-exporter/`, compresses the binary with UPX, and runs on `distroless/static:nonroot`. `GO_VERSION` is a required build arg (CI passes `mise config get tools.go`). If you add an `internal/` tree, add `COPY internal/ internal/` back to the Dockerfile.
+- `Dockerfile`: a multi-stage build that copies only `go.mod`/`go.sum` and `cmd/openweathermap-exporter/`, and runs on `distroless/static:nonroot`. The binary is not compressed; `release.yaml` compresses the image layers with zstd instead. `GO_VERSION` is a required build arg (CI passes `mise config get tools.go`). If you add an `internal/` tree, add `COPY internal/ internal/` back to the Dockerfile.
 - `.github/workflows/ci.yaml`: lint, test plus tidiness check, govulncheck, a GoReleaser snapshot and workflow lint, gated by a single "Build Success" job.
 - `release-please.yaml`: release-please (config in `release-please-config.json` and `.release-please-manifest.json`) opens release PRs and writes `CHANGELOG.md` from Conventional Commits. Use `feat:` / `fix:` / `chore:` style commit messages. Tags have a `v` prefix (`include-v-in-tag: true`), as Go module versions require.
-- `release.yaml`: on push to `main` and on release, builds and pushes a signed multi-arch image to `ghcr.io/<repo>`. On a published release it also runs `goreleaser.yaml` (config: `.goreleaser.yaml`) to attach binaries and SBOMs.
+- `release.yaml`: on push to `main` and on release, builds and pushes a signed multi-arch image to `ghcr.io/<repo>`. On a published release it also runs `goreleaser.yaml` (config: `.goreleaser.yaml`) to attach UPX-compressed binaries and SBOMs.
 - `renovate.yaml` triggers the org-level Renovate workflow in `haraldkoch/.github`. Renovate config is in `.renovaterc.json5`. The release and renovate workflows need the `BOT_CLIENT_ID` / `BOT_APP_PRIVATE_KEY` secrets and the `BOT_USERNAME` variable.
