@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.7](https://github.com/haraldkoch/openweathermap-exporter/compare/v0.6.6...v0.6.7) (2027-01-01)
+
+
+### Continuous Integration
+
+* tighten workflow permissions and pin goreleaser ([#122](https://github.com/haraldkoch/openweathermap-exporter/issues/122)) ([9db59cf](https://github.com/haraldkoch/openweathermap-exporter/commit/9db59cf3a1f1c9fba32af0d06b1934716da98a9c))
+
+
+### Miscellaneous Chores
+
+* **github-action:** update action jdx/mise-action (v5.7.1 → v5.8.0) ([#125](https://github.com/haraldkoch/openweathermap-exporter/issues/125)) ([8521ebd](https://github.com/haraldkoch/openweathermap-exporter/commit/8521ebd73ba7efe4a39bc409fbc615b6e29b5571))
+* **mise:** update tool github:oxc-project/oxc (0.84.0 → 0.85.0) ([#124](https://github.com/haraldkoch/openweathermap-exporter/issues/124)) ([354ce59](https://github.com/haraldkoch/openweathermap-exporter/commit/354ce59f609004f419bb9f72211693d5ce8e93f4))
+* **mise:** update tool zizmor (1.33.1 → 1.34.0) ([#126](https://github.com/haraldkoch/openweathermap-exporter/issues/126)) ([e97629c](https://github.com/haraldkoch/openweathermap-exporter/commit/e97629cdb9a22bb8e785ea0808281d825fefcbe3))
+
 ## [0.6.6](https://github.com/haraldkoch/openweathermap-exporter/compare/v0.6.5...v0.6.6) (2026-12-30)
 
 
